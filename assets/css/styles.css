@@ -1,13 +1,7 @@
-/* ============================================
-   Global Styles - Anahita Hospital
-   ============================================ */
-
-/* Smooth scroll behavior */
 html {
     scroll-behavior: smooth;
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
     width: 10px;
 }
@@ -25,7 +19,6 @@ html {
     background: #00b349;
 }
 
-/* Fade in animations */
 @keyframes fadeInUp {
     from {
         opacity: 0;

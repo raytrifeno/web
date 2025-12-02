@@ -65,6 +65,8 @@ $doctors = ambilData($query_dokter);
                 $specId = $_POST['specialization_id'];
                 $experience = $_POST['experience'];
                 $location = $_POST['location'];
+                $email = $_POST['email'] ?? '';
+                $phone = $_POST['phone'] ?? '';
                 $about = $_POST['about'] ?? '';
                 $isActive = isset($_POST['is_active']) ? 1 : 0;
                 
@@ -107,8 +109,10 @@ $doctors = ambilData($query_dokter);
                     
                     if (empty($error)) {
                         $about = bersihkanInput($about);
-                        $query = "INSERT INTO doctors (name, specialization_id, experience, location, about, image, is_active) 
-                                  VALUES ('$name', '$specId', '$experience', '$location', '$about', '$image', '$isActive')";
+                        $email = bersihkanInput($email);
+                        $phone = bersihkanInput($phone);
+                        $query = "INSERT INTO doctors (name, specialization_id, experience, location, email, phone, about, image, is_active) 
+                                  VALUES ('$name', '$specId', '$experience', '$location', '$email', '$phone', '$about', '$image', '$isActive')";
                         $berhasil = jalankanQuery($query);
                         
                         if ($berhasil) {
@@ -135,6 +139,8 @@ $doctors = ambilData($query_dokter);
                 $specId = $_POST['specialization_id'];
                 $experience = $_POST['experience'];
                 $location = $_POST['location'];
+                $email = $_POST['email'] ?? '';
+                $phone = $_POST['phone'] ?? '';
                 $about = $_POST['about'] ?? '';
                 $isActive = isset($_POST['is_active']) ? 1 : 0;
                 
@@ -183,11 +189,15 @@ $doctors = ambilData($query_dokter);
                     
                     if (empty($error)) {
                         $about = bersihkanInput($about);
+                        $email = bersihkanInput($email);
+                        $phone = bersihkanInput($phone);
                         $query = "UPDATE doctors SET 
                                   name = '$name', 
                                   specialization_id = '$specId', 
                                   experience = '$experience', 
                                   location = '$location', 
+                                  email = '$email', 
+                                  phone = '$phone', 
                                   about = '$about', 
                                   image = '$image', 
                                   is_active = '$isActive'
@@ -319,6 +329,17 @@ $doctors = ambilData($query_dokter);
                 <div>
                     <label class="block text-gray-700 mb-2">Lokasi *</label>
                     <input type="text" name="location" required value="<?= $editDoctor ? $editDoctor['location'] : '' ?>" class="w-full px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-[#00c652] focus:outline-none">
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-gray-700 mb-2">Email</label>
+                        <input type="email" name="email" value="<?= $editDoctor ? htmlspecialchars($editDoctor['email'] ?? '') : '' ?>" placeholder="dokter@hospital.com" class="w-full px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-[#00c652] focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 mb-2">Nomor Telepon</label>
+                        <input type="tel" name="phone" value="<?= $editDoctor ? htmlspecialchars($editDoctor['phone'] ?? '') : '' ?>" placeholder="08123456789" class="w-full px-4 py-2 border-2 border-gray-200 rounded-lg focus:border-[#00c652] focus:outline-none">
+                    </div>
                 </div>
 
                 <div>

@@ -237,20 +237,24 @@ function openDoctorModal(doctor) {
                     <p class="text-gray-700">${doctor.availability}</p>
                 </div>
             </div>
+            ${doctor.phone ? `
             <div class="flex items-center gap-3">
                 <i data-lucide="phone" class="w-5 h-5 text-[#00c652]"></i>
                 <div>
                     <p class="text-sm text-gray-500">Telepon</p>
-                    <p class="text-gray-700">${doctor.phone}</p>
+                    <p class="text-gray-700"><a href="tel:${doctor.phone}" class="hover:text-[#00c652]">${doctor.phone}</a></p>
                 </div>
             </div>
+            ` : ''}
+            ${doctor.email ? `
             <div class="flex items-center gap-3">
                 <i data-lucide="mail" class="w-5 h-5 text-[#00c652]"></i>
                 <div>
                     <p class="text-sm text-gray-500">Email</p>
-                    <p class="text-gray-700">${doctor.email}</p>
+                    <p class="text-gray-700"><a href="mailto:${doctor.email}" class="hover:text-[#00c652] break-all">${doctor.email}</a></p>
                 </div>
             </div>
+            ` : ''}
         </div>
     `;
     
