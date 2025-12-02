@@ -1,0 +1,28 @@
+# Assets
+uploads/**/*.jpg
+uploads/**/*.jpeg
+uploads/**/*.png
+!uploads/admins/default-doctor.png
+
+# IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~net
+
+# PHP
+*.cache
