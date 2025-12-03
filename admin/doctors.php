@@ -78,6 +78,12 @@ $doctors = ambilData($query_dokter);
                     $image = '';
                     if (isset($_FILES['doctor_photo']) && $_FILES['doctor_photo']['error'] == 0) {
                         $upload_dir = '../uploads/doctors/';
+                        
+                        // Create directory if it doesn't exist
+                        if (!file_exists($upload_dir)) {
+                            mkdir($upload_dir, 0755, true);
+                        }
+                        
                         $file = $_FILES['doctor_photo'];
                         $file_ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
                         
@@ -157,6 +163,12 @@ $doctors = ambilData($query_dokter);
                     // Handle file upload
                     if (isset($_FILES['doctor_photo']) && $_FILES['doctor_photo']['error'] == 0) {
                         $upload_dir = '../uploads/doctors/';
+                        
+                        // Create directory if it doesn't exist
+                        if (!file_exists($upload_dir)) {
+                            mkdir($upload_dir, 0755, true);
+                        }
+                        
                         $file = $_FILES['doctor_photo'];
                         $file_ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
                         
